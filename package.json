@@ -1,0 +1,33 @@
+{
+  "name": "@openclaw/forgechat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenClaw ForgeChat channel plugin — send/receive messages through Forge's built-in chat system",
+  "type": "module",
+  "peerDependencies": {
+    "openclaw": ">=2026.1.26"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "channel": {
+      "id": "forgechat",
+      "label": "ForgeChat",
+      "selectionLabel": "ForgeChat (Forge Messaging)",
+      "detailLabel": "ForgeChat",
+      "docsPath": "/channels/forgechat",
+      "docsLabel": "forgechat",
+      "blurb": "Forge project management chat via polling.",
+      "aliases": [
+        "forge",
+        "forge-chat"
+      ],
+      "order": 90
+    },
+    "install": {
+      "localPath": "extensions/forgechat",
+      "defaultChoice": "local"
+    }
+  }
+}

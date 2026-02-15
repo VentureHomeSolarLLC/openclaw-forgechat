@@ -1,0 +1,71 @@
+{
+  "id": "forgechat",
+  "channels": ["forgechat"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "description": "Enable or disable the ForgeChat channel.",
+        "default": true
+      },
+      "email": {
+        "type": "string",
+        "description": "Forge account email. Falls back to FORGECHAT_EMAIL env var."
+      },
+      "password": {
+        "type": "string",
+        "description": "Forge account password. Falls back to FORGECHAT_PASSWORD env var."
+      },
+      "baseUrl": {
+        "type": "string",
+        "description": "Forge server base URL. Falls back to FORGECHAT_BASE_URL env var.",
+        "default": "https://forge.venturehome.com"
+      },
+      "pollIntervalMs": {
+        "type": "number",
+        "description": "Polling interval in milliseconds (minimum 1000).",
+        "default": 15000,
+        "minimum": 1000
+      },
+      "conversations": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Conversation IDs or names to monitor. Use \"*\" for all."
+      },
+      "dm": {
+        "type": "object",
+        "description": "Direct message policy configuration.",
+        "properties": {
+          "policy": {
+            "type": "string",
+            "enum": ["open", "allowlist", "pairing"],
+            "description": "DM acceptance policy."
+          },
+          "allowFrom": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "User IDs allowed to DM when policy is 'allowlist'."
+          }
+        },
+        "additionalProperties": false
+      },
+      "groups": {
+        "type": "object",
+        "description": "Per-group configuration keyed by group name or ID.",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "requireMention": { "type": "boolean" },
+            "users": { "type": "array", "items": { "type": "string" } },
+            "systemPrompt": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": []
+  }
+}
